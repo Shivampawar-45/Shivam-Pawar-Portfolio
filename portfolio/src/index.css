@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Single source of truth for the visual language. Every component should
+   reach for a token here instead of a raw hex/px value. Tailwind v4 turns
+   each of these CSS variables into real utility classes automatically
+   (e.g. --radius-xl -> rounded-xl, --shadow-elevated -> shadow-elevated,
+   --ease-signature -> ease-signature, --text-display -> text-display).
+   ========================================================================== */
+@theme {
+  /* ---- Color --------------------------------------------------------- */
+  --color-background: #0b1120;
+  --color-surface: #111827;
+  --color-surface-hover: #151f32;
+  --color-border: #1e293b;
+  --color-accent: #3b82f6;
+  --color-accent-soft: #60a5fa;
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+
+  /* ---- Typography ------------------------------------------------------
+     Display face used with restraint for headings, body face for everything
+     else. A named type scale (rather than relying on raw text-lg/text-xl)
+     keeps heading/body hierarchy identical across every section. */
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-caption: 0.8125rem;   /* 13px - eyebrows, meta text */
+  --text-caption--line-height: 1.4;
+  --text-body-sm: 0.9375rem;   /* 15px - secondary body copy */
+  --text-body-sm--line-height: 1.6;
+  --text-body: 1rem;           /* 16px - default body copy */
+  --text-body--line-height: 1.7;
+  --text-body-lg: 1.125rem;    /* 18px - lead paragraphs */
+  --text-body-lg--line-height: 1.7;
+  --text-heading-sm: 1.5rem;   /* 24px - card/subsection titles */
+  --text-heading-sm--line-height: 1.3;
+  --text-heading: 2rem;        /* 32px - section titles */
+  --text-heading--line-height: 1.2;
+  --text-heading-lg: 2.75rem;  /* 44px - hero title, mobile */
+  --text-heading-lg--line-height: 1.1;
+  --text-display: 3.5rem;      /* 56px - hero title, desktop */
+  --text-display--line-height: 1.05;
+
+  /* ---- Spacing -----------------------------------------------------------
+     Base unit stays 4px (Tailwind default) so the numeric scale is granular
+     enough for icon-level tweaks, but the system commits to an 8px rhythm:
+     only even steps (2, 4, 6, 8, 10, 12, 16, 20, 24, 32...) are used across
+     components, i.e. always multiples of 8px, with 4px reserved only for
+     hairline/icon-level micro-adjustments. Named aliases below cover the
+     recurring layout measurements so they're defined once. */
+  --spacing-gutter: 1.5rem;    /* 24px - page/container horizontal padding */
+  --spacing-gutter-lg: 2rem;   /* 32px - container horizontal padding, desktop */
+  --spacing-section-y: 5rem;      /* 80px - section vertical padding, mobile */
+  --spacing-section-y-lg: 7rem;   /* 112px - section vertical padding, desktop */
+  --spacing-stack: 1rem;       /* 16px - default vertical rhythm between elements */
+
+  /* ---- Radius ------------------------------------------------------- */
+  --radius-sm: 0.5rem;   /* 8px  - badges, inputs */
+  --radius-md: 0.75rem;  /* 12px - buttons */
+  --radius-lg: 1rem;     /* 16px - cards */
+  --radius-xl: 1.5rem;   /* 24px - large cards, hero media */
+
+  /* ---- Shadow --------------------------------------------------------
+     Layered, low-opacity shadows suited to a dark surface — never a
+     default browser drop shadow. `glow` is reserved for the one
+     signature interactive moment (primary CTA / active nav state). */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 1px rgb(0 0 0 / 0.3);
+  --shadow-elevated: 0 20px 40px -12px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.3);
+  --shadow-glow: 0 0 0 1px rgb(59 130 246 / 0.4), 0 8px 24px -4px rgb(59 130 246 / 0.35);
+
+  /* ---- Motion ----------------------------------------------------------
+     One easing curve family and duration scale for the entire site — CSS
+     transitions and Framer Motion (src/constants/motion.js) both draw from
+     these same values so hover states, page transitions, and scroll
+     reveals all move with the same signature feel. */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* ---- Layout ----------------------------------------------------------
+     Named container widths. Container.jsx maps its `width` prop to these
+     classes (max-w-content, max-w-narrow, max-w-wide) instead of raw
+     Tailwind max-w-* values, so every content column pulls from one place. */
+  --container-narrow: 48rem;   /* 768px  - long-form text, contact form */
+  --container-content: 72rem;  /* 1152px - default section width */
+  --container-wide: 84rem;     /* 1344px - full-bleed project grids */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: rgb(11 17 32 / 0.99);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-text) 0%, var(--color-accent-soft) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Extremely slow background-position drift for the ambient engineering
+     grid (AmbientBackground.jsx). Plain CSS animation so it's covered by
+     the prefers-reduced-motion block below with zero extra JS. */
+  @keyframes grid-drift {
+    0%,
+    100% {
+      background-position: 0 0;
+    }
+    50% {
+      background-position: 24px 24px;
+    }
+  }
+  .animate-grid-drift {
+    animation: grid-drift 40s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
