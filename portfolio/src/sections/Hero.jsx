@@ -1,20 +1,21 @@
+
 import { motion } from 'framer-motion'
 import Container from '../components/ui/Container'
 import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
 import SocialIcons from '../components/ui/SocialIcons'
 import ProfileImage from '../components/ui/ProfileImage'
-import { SITE, RESUME_URL } from '../constants'
+import { SITE } from '../constants'
 import { hero } from '../data/hero'
 import { MOTION } from '../utils/tokens'
 import profilePhoto from '../assets/images/profile.jpg'
 
+// Updated resume PDF stored in the public folder
+const RESUME_URL = '/Shivam_Pawar_Resume_2026.pdf'
+
 /**
  * Full-height introduction. Two columns on desktop (copy left, portrait
- * right), stacked on mobile — image below the copy. This is the one
- * section allowed a custom layout rather than the generic <Section>
- * wrapper — everything else (spacing, type scale, color, motion) still
- * comes from the design tokens so it reads as part of the same system.
+ * right), stacked on mobile — image below the copy.
  */
 function Hero() {
   return (
@@ -67,15 +68,17 @@ function Hero() {
               <Button to="projects" variant="primary" size="lg" aria-label="View my projects">
                 View My Projects
               </Button>
+
               <Button
                 href={RESUME_URL}
-                download
+                download="Shivam_Pawar_Resume_2026.pdf"
                 variant="secondary"
                 size="lg"
-                aria-label="Download my resume as a PDF"
+                aria-label="Download my updated resume as a PDF"
               >
                 Download Resume
               </Button>
+
               <Button to="contact" variant="ghost" size="lg" aria-label="Go to the contact section">
                 Contact Me
               </Button>
@@ -103,8 +106,7 @@ function Hero() {
             animate="visible"
             variants={MOTION.fadeRight}
           >
-            {/* Orbit rings — sit behind the photo for depth. Only the
-                rings rotate, never the photo itself. */}
+            {/* Orbit rings */}
             <motion.span
               className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[22rem] w-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-transparent border-t-accent-soft/25 border-r-accent-soft/10 sm:h-[27rem] sm:w-[27rem] lg:h-[31rem] lg:w-[31rem]"
               animate={{ rotate: 360 }}
