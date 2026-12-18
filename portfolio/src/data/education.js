@@ -1,11 +1,20 @@
+
 /**
- * Education timeline, most recent first. Sourced directly from the
- * resume — degrees, dates, and scores are exact. `level: 'primary'`
- * marks the highest qualification (B.Tech) for the Education section's
- * visual hierarchy; do not add CDAC/PG-DAC here until explicitly
- * provided.
+ * Education timeline, most recent first.
+ * CDAC is currently being pursued.
+ * B.Tech remains the highest completed qualification.
  */
 export const education = [
+  {
+    id: 'cdac-pgcp-ac',
+    level: 'current',
+    degree: 'Centre for Development of Advanced Computing (C-DAC), Pune',
+    institution: 'Post Graduate Certificate Programme in Advanced Computing (PGCP-AC)',
+    location: 'Maharashtra, India',
+    period: '2026 – 2027',
+    score: '',
+    status: 'Currently Pursuing',
+  },
   {
     id: 'ghrcem-btech',
     level: 'primary',
